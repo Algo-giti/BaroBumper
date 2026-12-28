@@ -1,0 +1,16 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+__pycache__/
+
+# VS Code
+.vscode/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Photos and third-party documents (not ours to publish)
+docs/fotos/
+docs/hardware/

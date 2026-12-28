@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 algo-giti
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaroBumper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>BaroBumper</h1>
+  <div class="head-right">
+    <button id="lang" type="button"></button>
+    <span id="conn" class="conn off">getrennt</span>
+  </div>
+</header>
+
+<div id="netbar" class="netbar">
+  <span id="netinfo">Netz: –</span>
+  <a id="setup-link" href="setup.html" hidden>WLAN einrichten</a>
+  <button id="forget" type="button" hidden>WLAN vergessen</button>
+</div>
+
+<nav id="tabs">
+  <a href="#live" data-tab="live">Live</a>
+  <a href="#lernen" data-tab="lernen">Lernen</a>
+  <a href="#attiny" data-tab="attiny">ATtiny</a>
+</nav>
+
+<main>
+  <section id="tab-live" class="tab">
+    <div id="state" class="state unknown">
+      <span id="state-text" class="state-text">–</span>
+      <span id="state-sub" class="state-sub"></span>
+    </div>
+    <p id="trial-note" class="warnbox" hidden>Es läuft ein <a href="#lernen">Test</a> mit der vorläufigen Schwelle <span id="trial-thr"></span> Pa. Die Werte unten gelten erst danach wieder.</p>
+    <div class="stats">
+      <div class="stat"><span class="label">Druck</span><span id="pa" class="value">–</span><span class="unit">Pa</span></div>
+      <div class="stat"><span class="label">Messrate</span><span id="rate" class="value">–</span><span class="unit">/s</span></div>
+      <div class="stat"><span class="label">Spanne 10 s</span><span id="span" class="value">–</span><span class="unit">Pa</span></div>
+    </div>
+    <div class="chart-wrap"><canvas id="chart"></canvas></div>
+    <div class="controls"><button id="pause" type="button">Anhalten</button></div>
+    <p id="dropped" class="muted"></p>
+
+    <form id="cfg" class="card" novalidate>
+      <h2>Einstellungen</h2>
+      <table class="sets" id="sets">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="of-learned"><button type="button" class="set" data-set="learned" aria-pressed="false" disabled>Gelernt<span></span></button></th>
+            <th scope="col" class="of-own"><button type="button" class="set" data-set="own" aria-pressed="false" disabled>Eigene<span></span></button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><label for="f-thr">Schwelle</label> <button type="button" class="help" aria-expanded="false" aria-controls="h-thr" aria-label="Erklärung zu Schwelle">?</button></th>
+            <td class="of-learned" id="g-thr">–</td>
+            <td class="of-own"><div class="stepper">
+              <button type="button" class="step" data-for="thr" data-dir="-1" aria-label="Schwelle kleiner">−</button>
+              <input type="number" id="f-thr" inputmode="numeric" step="1" autocomplete="off">
+              <button type="button" class="step" data-for="thr" data-dir="1" aria-label="Schwelle größer">+</button>
+              <span>Pa</span></div></td>
+          </tr>
+          <tr id="h-thr" class="help-row" hidden><td colspan="3">So weit muss der Druck über den Nullpunkt steigen. Klein: Schon leichtes Berühren löst aus, manchmal auch Holpern. Groß: Erst ein kräftiger Stoß löst aus. <span id="r-thr"></span></td></tr>
+          <tr>
+            <th scope="row"><label for="f-hold">Haltezeit</label> <button type="button" class="help" aria-expanded="false" aria-controls="h-hold" aria-label="Erklärung zu Haltezeit">?</button></th>
+            <td class="of-learned" id="g-hold">–</td>
+            <td class="of-own"><div class="stepper">
+              <button type="button" class="step" data-for="hold" data-dir="-1" aria-label="Haltezeit kleiner">−</button>
+              <input type="number" id="f-hold" inputmode="numeric" step="1" autocomplete="off">
+              <button type="button" class="step" data-for="hold" data-dir="1" aria-label="Haltezeit größer">+</button>
+              <span>ms</span></div></td>
+          </tr>
+          <tr id="h-hold" class="help-row" hidden><td colspan="3">So lange bleibt mindestens „ausgelöst“. Klein: Nach dem Loslassen sofort wieder frei, aber der Roboter kann kurze Stöße übersehen. Groß: Auch kurze Stöße kommen sicher an, dafür wird es später wieder frei. <span id="r-hold"></span></td></tr>
+          <tr>
+            <th scope="row"><label for="f-track">Nachführzeit</label> <button type="button" class="help" aria-expanded="false" aria-controls="h-track" aria-label="Erklärung zu Nachführzeit">?</button></th>
+            <td class="of-learned" id="g-track">–</td>
+            <td class="of-own"><div class="stepper">
+              <button type="button" class="step" data-for="track" data-dir="-1" aria-label="Nachführzeit kleiner">−</button>
+              <input type="number" id="f-track" inputmode="numeric" step="1" autocomplete="off">
+              <button type="button" class="step" data-for="track" data-dir="1" aria-label="Nachführzeit größer">+</button>
+              <span>s</span></div></td>
+          </tr>
+          <tr id="h-track" class="help-row" hidden><td colspan="3">So träge folgt der Nullpunkt langsamen Druckänderungen. Klein: Sonne und Wetter stören nicht, aber langsames Andrücken wird nicht erkannt. Groß: Auch langsames Andrücken löst aus, schnelle Erwärmung aber ebenso. <span id="r-track"></span></td></tr>
+        </tbody>
+      </table>
+      <div id="unsaved" class="unsaved" hidden>
+        <strong>Nicht gespeichert</strong>
+        <button type="submit" id="save" class="primary">Übernehmen</button>
+        <button type="button" id="discard">Verwerfen</button>
+      </div>
+      <p id="cfg-msg" class="msg" role="status"></p>
+    </form>
+
+    <div class="card">
+      <h2>Selten gebraucht</h2>
+      <div class="controls">
+        <button type="button" id="copy" disabled>Gelernte Werte in Eigene kopieren</button>
+        <button type="button" id="defaults">Eigene auf Standardwerte</button>
+        <button type="button" id="zero">Nullpunkt neu setzen</button>
+        <label><input type="checkbox" id="serial"> Serielle Ausgabe je Messung</label>
+      </div>
+      <p id="more-msg" class="msg" role="status"></p>
+      <p class="muted">Beim Setzen des Nullpunkts darf der Schlauch nicht gedrückt sein; der Ausgang meldet dabei kurz „ausgelöst“. Die Standardwerte sind vorläufig, bis Messwerte vom echten Schlauch da sind.</p>
+    </div>
+  </section>
+
+  <!-- Guided: only blocks with the current step in data-step are visible (0 = no connection, 5 = stored) -->
+  <section id="tab-lernen" class="tab">
+    <div id="l-head" class="step-head">
+      <span id="l-nr" class="muted"></span>
+      <div id="l-dots" class="step-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h2 id="l-title"></h2>
+    </div>
+    <p id="l-msg" class="msg" role="status"></p>
+    <p id="l-note" class="warnbox" role="status" hidden></p>
+
+    <div data-step="1" hidden>
+      <p>So leicht drücken, wie der Bumper gerade noch auslösen soll. Jedes Mal an einer anderen Stelle.</p>
+      <fieldset id="l-count" class="counts">
+        <legend class="muted">Anzahl der Drücke</legend>
+      </fieldset>
+      <div class="learn-buttons"><button type="button" id="l-start" class="primary">Start</button></div>
+      <p class="muted">Gespeichert wird erst am Ende. Bis dahin arbeitet der Bumper mit den aktiven Werten weiter.</p>
+    </div>
+
+    <div id="l-box" class="learn" data-step="0 2 4" hidden>
+      <span id="l-step" class="learn-step"></span>
+      <span id="l-text" class="learn-text" role="status">–</span>
+      <span id="l-sub" class="learn-sub"></span>
+    </div>
+
+    <div id="l-live" data-step="2 4" hidden>
+      <div class="chart-wrap"><canvas id="l-live-chart" role="img" aria-label="Druckkurve der letzten 20 Sekunden"></canvas></div>
+    </div>
+
+    <div data-step="2" hidden>
+      <ol id="l-progress" class="progress"></ol>
+      <div class="learn-buttons">
+        <button type="button" id="l-retry" class="primary">Nochmal</button>
+        <button type="button" id="l-cancel">Abbrechen</button>
+      </div>
+    </div>
+
+    <div id="l-trial" class="stats two" data-step="4" hidden>
+      <div class="stat"><span class="label">Letzter Druck</span><span id="t-peak" class="value">–</span><span class="unit">Pa</span></div>
+      <div class="stat with-button"><div><span class="label">Ausgelöst</span><span id="t-count" class="value">–</span><span class="unit">mal</span></div>
+        <button type="button" id="t-reset">Zurücksetzen</button></div>
+    </div>
+
+    <div id="l-presses" class="card" data-step="3 4" hidden>
+      <p class="muted" data-step="3">Nur Drücke mit Haken zählen. <span id="l-mean"></span></p>
+      <ol id="l-list" class="presses"></ol>
+    </div>
+
+    <div id="l-set" class="card" data-step="3 4" hidden>
+      <h2 id="l-set-title">Schwelle</h2>
+      <div class="thr">
+        <button type="button" id="l-minus" class="step" aria-label="Schwelle kleiner">−</button>
+        <div><output id="l-thr" for="l-range"></output><span id="l-pct" class="muted"></span></div>
+        <button type="button" id="l-plus" class="step" aria-label="Schwelle größer">+</button>
+      </div>
+      <input type="range" id="l-range" step="1" aria-labelledby="l-set-title">
+      <p class="ends"><span>leichtes Berühren</span><span>kräftiger Stoß</span></p>
+      <p id="l-limit" class="muted" hidden></p>
+    </div>
+    <p id="l-warn" class="warnbox" role="status" hidden></p>
+
+    <div data-step="3" hidden>
+      <div class="learn-buttons"><button type="button" id="l-test" class="primary">Testen</button></div>
+      <div class="learn-buttons">
+        <button type="button" id="l-apply-now">Ohne Test übernehmen</button>
+        <button type="button" id="l-reset">Neu beginnen</button>
+      </div>
+    </div>
+    <div class="learn-buttons" data-step="4" hidden>
+      <button type="button" id="l-back">Zurück</button>
+      <button type="button" id="l-apply" class="primary">Übernehmen</button>
+    </div>
+
+    <details id="l-curve" data-step="3" hidden>
+      <summary>Druckkurve</summary>
+      <div class="chart-wrap learn-chart"><canvas id="l-chart"></canvas></div>
+    </details>
+
+    <div class="card" data-step="5" hidden>
+      <p><strong>Schwelle <span id="l-stored"></span> Pa ist unter „Gelernt“ gespeichert, aber nicht aktiv.</strong> Ausgelöst wird noch nach „Eigene“.</p>
+      <div class="learn-buttons"><button type="button" id="l-activate" class="primary">Gelernt aktivieren</button></div>
+      <div class="learn-buttons"><button type="button" id="l-keep">Bei „Eigene“ bleiben</button></div>
+    </div>
+  </section>
+  <section id="tab-attiny" class="tab">
+    <div id="a-box" class="learn">
+      <span id="a-step" class="learn-step"></span>
+      <span id="a-text" class="learn-text" role="status">–</span>
+      <span id="a-sub" class="learn-sub"></span>
+    </div>
+    <div id="a-progress" hidden>
+      <progress id="a-bar" max="100" value="0" aria-label="Fortschritt"></progress>
+      <ol id="a-steps" class="steps"></ol>
+    </div>
+
+    <div class="card">
+      <h2>Das wird in den Chip geschrieben</h2>
+      <fieldset class="choice" id="a-set">
+        <legend>Werte</legend>
+        <label><input type="radio" name="a-set" value="learned" disabled> Gelernt</label>
+        <label><input type="radio" name="a-set" value="own" disabled> Eigene</label>
+      </fieldset>
+      <table class="values">
+        <tr><th>Schwelle</th><td id="a-thr">–</td></tr>
+        <tr><th>Haltezeit</th><td id="a-hold">–</td></tr>
+        <tr><th>Nachführzeit</th><td id="a-track">–</td></tr>
+        <tr><th>Firmware-Stand</th><td id="a-ver">–</td></tr>
+        <tr><th>Größe</th><td id="a-size">–</td></tr>
+      </table>
+      <p class="muted">Vorgewählt ist der Satz, der auf dem ESP32 aktiv ist. Ändern: Reiter <a href="#live">Live</a>. „Chip prüfen“ liest nur die Kennung und schreibt nichts.</p>
+    </div>
+
+    <p id="a-warn" class="warnbox" hidden>Es wurde noch nicht gelernt. Die Schwelle ist nur ein Standardwert oder von Hand eingestellt und passt vielleicht nicht zum Schlauch. Am besten zuerst im Reiter <a href="#lernen">Lernen</a> ein paarmal drücken.</p>
+    <div class="learn-buttons">
+      <button type="button" id="a-check" disabled>Chip prüfen</button>
+      <button type="button" id="a-program" class="primary" disabled>Bespielen</button>
+    </div>
+    <p id="a-msg" class="msg" role="status"></p>
+
+    <div class="card">
+      <h2>So herum in den Sockel</h2>
+      <img src="sockel.svg" data-src-en="sockel-en.svg" class="socket" alt="Sockel von oben: Der Punkt auf dem Chip (Pin 1) liegt oben links bei der Leitung zu GPIO26.">
+      <p class="muted">Der Sockel hat nur während eines Vorgangs Strom. Sonst darf der Chip jederzeit gewechselt werden.</p>
+    </div>
+  </section>
+</main>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

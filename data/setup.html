@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 algo-giti
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaroBumper – WLAN einrichten</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>BaroBumper – WLAN einrichten</h1><button id="lang" type="button"></button></header>
+
+<main>
+  <div class="card">
+    <div class="controls" style="margin-top:0">
+      <strong>Gefundene WLANs</strong>
+      <button id="rescan" type="button">Neu suchen</button>
+      <span id="scanstate" class="muted"></span>
+    </div>
+    <ul id="nets" class="nets"></ul>
+  </div>
+
+  <form id="form" class="card">
+    <label class="field" for="ssid">WLAN-Name</label>
+    <input type="text" id="ssid" name="ssid" maxlength="32" autocomplete="off" autocapitalize="none" required>
+    <label class="field" for="pass">Passwort (leer bei offenem WLAN)</label>
+    <input type="password" id="pass" name="pass" maxlength="63" autocomplete="off">
+    <div class="controls">
+      <label><input type="checkbox" id="show"> Passwort anzeigen</label>
+      <button type="submit" class="primary">Speichern und neu starten</button>
+    </div>
+    <p id="msg" class="msg"></p>
+  </form>
+
+  <p class="muted"><a href="/">Zur Weboberfläche (Live)</a> – sie läuft auch im Hotspot.</p>
+</main>
+
+<script src="i18n.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const bars = r => r >= -55 ? '▂▄▆█' : r >= -67 ? '▂▄▆' : r >= -78 ? '▂▄' : '▂';
+
+function render(list) {
+  const ul = $('nets');
+  ul.textContent = '';
+  if (!list.length) {
+    const li = document.createElement('li');
+    li.className = 'muted';
+    li.textContent = t('Keine WLANs gefunden. Name unten von Hand eingeben.');
+    ul.append(li);
+  }
+  for (const n of list) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    const name = document.createElement('span');
+    name.textContent = n.o ? t('{0} (offen)', n.s) : n.s;
+    const sig = document.createElement('span');
+    sig.className = 'muted';
+    sig.textContent = `${bars(n.r)} ${n.r} dBm`;
+    b.append(name, sig);
+    b.addEventListener('click', () => {
+      ul.querySelectorAll('button').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      $('ssid').value = n.s;
+      $('pass').value = '';
+      if (n.o) $('pass').blur(); else $('pass').focus();
+    });
+    li.append(b);
+    ul.append(li);
+  }
+}
+
+async function poll() {
+  try {
+    const r = await (await api('/api/scan')).json();
+    if (!$('ssid').value && r.saved) $('ssid').value = r.saved;
+    if (r.running) {
+      $('scanstate').textContent = t('suche …');
+      setTimeout(poll, 1000);
+      return;
+    }
+    $('scanstate').textContent = '';
+    render(r.list);
+  } catch (e) {
+    $('scanstate').textContent = t('Fehler, neuer Versuch …');
+    setTimeout(poll, 2000);
+  }
+}
+
+$('rescan').addEventListener('click', async () => {
+  $('scanstate').textContent = t('suche …');
+  await api('/api/scan', { method: 'POST' }).catch(() => {});
+  setTimeout(poll, 1500);
+});
+
+$('show').addEventListener('change', e => { $('pass').type = e.target.checked ? 'text' : 'password'; });
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('msg');
+  msg.className = 'msg';
+  msg.textContent = t('Speichere …');
+  try {
+    const r = await api('/api/wifi', { method: 'POST', body: new URLSearchParams(new FormData($('form'))) });
+    if (!r.ok) throw new Error(await r.text());
+    msg.className = 'msg ok';
+    msg.textContent = t('Gespeichert. BaroBumper startet neu und verbindet sich mit „{0}“. Das Handy wieder ins Heim-WLAN wechseln und http://barobumper.local/ öffnen. Klappt die Verbindung nicht, erscheint nach ca. 15 s wieder der Hotspot „BaroBumper“.', $('ssid').value);
+  } catch (err) {
+    msg.className = 'msg bad';
+    msg.textContent = t('Fehler: {0}', err.message);
+  }
+});
+
+poll();
+</script>
+</body>
+</html>

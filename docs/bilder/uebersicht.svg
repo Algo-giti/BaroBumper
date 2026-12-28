@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif">
+<title>Vom Basteltisch in den Roboter</title>
+<!-- scripts/bilder.py; heller Hintergrund für helles und dunkles Design -->
+<rect x="0.5" y="0.5" width="1099" height="439" rx="16" fill="#ffffff" stroke="#d0d0d0"/>
+<text x="550" y="40" font-size="22" font-weight="bold" text-anchor="middle" fill="#222">Vom Basteltisch in den Roboter</text>
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#444"/></marker></defs>
+<rect x="20" y="66" width="690" height="250" rx="12" fill="#edf4fc" stroke="#bcd3ec" stroke-width="1"/>
+<text x="38" y="92" font-size="14" font-weight="bold" text-anchor="start" fill="#2b6a9e">auf dem Tisch</text>
+<rect x="730" y="66" width="350" height="250" rx="12" fill="#eef7ee" stroke="#bfdcc2" stroke-width="1"/>
+<text x="748" y="92" font-size="14" font-weight="bold" text-anchor="start" fill="#2e7d32">am Roboter</text>
+<rect x="40" y="108" width="290" height="188" rx="10" fill="#fff" stroke="#1f5a85" stroke-width="2.5"/>
+<text x="185" y="218" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">1. Ausprobieren und lernen</text>
+<text x="185" y="242" font-size="13.5" text-anchor="middle" fill="#555">ESP32 + BMP280 + Schlauch</text>
+<text x="185" y="261" font-size="13.5" text-anchor="middle" fill="#555">Handy zeigt den Druck,</text>
+<text x="185" y="280" font-size="13.5" text-anchor="middle" fill="#555">mehrmals drücken = Schwelle</text>
+<rect x="400" y="108" width="290" height="188" rx="10" fill="#fff" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="545" y="218" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">2. ATtiny bespielen</text>
+<text x="545" y="242" font-size="13.5" text-anchor="middle" fill="#555">Chip in den Sockel am ESP32,</text>
+<text x="545" y="261" font-size="13.5" text-anchor="middle" fill="#555">ein Knopf schreibt Firmware</text>
+<text x="545" y="280" font-size="13.5" text-anchor="middle" fill="#555">und gelernte Werte</text>
+<rect x="760" y="108" width="290" height="188" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="905" y="218" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">3. Einbauen</text>
+<text x="905" y="242" font-size="13.5" text-anchor="middle" fill="#555">ATtiny + BMP280 im Roboter,</text>
+<text x="905" y="261" font-size="13.5" text-anchor="middle" fill="#555">Ausgang am Bumper-Eingang.</text>
+<text x="905" y="280" font-size="13.5" text-anchor="middle" fill="#555">Der ESP32 wird frei.</text>
+<path d="M334,202 H392" fill="none" stroke="#444" stroke-width="4" marker-end="url(#s)"/>
+<path d="M694,202 H752" fill="none" stroke="#444" stroke-width="4" marker-end="url(#s)"/>
+<path d="M113.333,127.0 V185.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<path d="M124,127.0 V185.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<path d="M134.667,127.0 V185.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<path d="M145.333,127.0 V185.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<path d="M156,127.0 V185.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<path d="M166.667,127.0 V185.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<rect x="108" y="134" width="64" height="44" rx="4" fill="#1f5a85" stroke="none" stroke-width="1"/>
+<rect x="122" y="142" width="36" height="26" rx="2" fill="#d3d8dd" stroke="none" stroke-width="1"/>
+<rect x="215" y="122" width="40" height="70" rx="6" fill="#333" stroke="none" stroke-width="1"/>
+<rect x="219" y="129" width="32" height="54" rx="2" fill="#fff" stroke="none" stroke-width="1"/>
+<path d="M221,166 H229 L234,142 L239,166 H249" fill="none" stroke="#1f6feb" stroke-width="2.4"/>
+<path d="M176,148 q10,8 0,18 M186,141 q17,15 0,32" fill="none" stroke="#1f6feb" stroke-width="3"/>
+<rect x="490" y="128" width="110" height="60" rx="4" fill="#3b4754" stroke="none" stroke-width="1"/>
+<path d="M516.5,134.0 V182.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<path d="M535.5,134.0 V182.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<path d="M554.5,134.0 V182.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<path d="M573.5,134.0 V182.0" fill="none" stroke="#8d959c" stroke-width="4"/>
+<rect x="507" y="141" width="76" height="34" rx="4" fill="#262a2e" stroke="none" stroke-width="1"/>
+<circle cx="516" cy="168" r="4" fill="#ffd54f" stroke="none" stroke-width="1"/>
+<path d="M840,186 V160 Q840,128 885,128 H930 Q968,128 968,186 Z" fill="#4caf50" stroke="#1c4b2a" stroke-width="2"/>
+<circle cx="866" cy="186" r="13" fill="#333" stroke="none" stroke-width="1"/>
+<circle cx="944" cy="186" r="9" fill="#333" stroke="none" stroke-width="1"/>
+<path d="M974,134 Q986,160 974,190" fill="none" stroke="#37474f" stroke-width="9" stroke-linecap="round"/>
+<rect x="20" y="334" width="1060" height="80" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="34" y="358" font-size="15" font-weight="bold" text-anchor="start" fill="#e65100">Stand</text>
+<text x="34" y="381" font-size="13.5" text-anchor="start" fill="#333">Prototyp: Der Tischversuch mit ESP32 und BMP280 läuft.</text>
+<text x="34" y="401" font-size="13.5" text-anchor="start" fill="#333">Noch nicht getestet: fertiger Schlauch, am Roboter, ATtiny ohne ESP32.</text>
+</svg>

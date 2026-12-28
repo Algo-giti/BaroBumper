@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 0 450 330" font-family="Helvetica, Arial, sans-serif">
+<!-- SPDX-FileCopyrightText: 2026 algo-giti
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+  <rect x="55" width="450" height="330" rx="8" fill="#ffffff"/>
+  <text x="280" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Socket from above: dot = pin 1, top left</text>
+
+  <!-- socket -->
+  <rect x="180" y="52" width="200" height="232" rx="6" fill="#d9dde3" stroke="#8a93a0" stroke-width="2"/>
+  <path d="M260 52 a20 14 0 0 0 40 0" fill="#ffffff" stroke="#8a93a0" stroke-width="2"/>
+
+  <!-- contacts -->
+  <g fill="#b0b6bf" stroke="#6b7380">
+    <rect x="186" y="84" width="24" height="16"/><rect x="186" y="136" width="24" height="16"/>
+    <rect x="186" y="188" width="24" height="16"/><rect x="186" y="240" width="24" height="16"/>
+    <rect x="350" y="84" width="24" height="16"/><rect x="350" y="136" width="24" height="16"/>
+    <rect x="350" y="188" width="24" height="16"/><rect x="350" y="240" width="24" height="16"/>
+  </g>
+
+  <!-- Chip -->
+  <rect x="210" y="68" width="140" height="204" rx="5" fill="#26364f"/>
+  <circle cx="230" cy="92" r="9" fill="#ffd33d"/>
+  <text x="280" y="166" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">ATtiny</text>
+  <text x="280" y="186" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">85 / 45</text>
+  <g font-size="14" fill="#fff" text-anchor="middle">
+    <text x="248" y="97">1</text><text x="222" y="149">2</text><text x="222" y="201">3</text><text x="222" y="253">4</text>
+    <text x="338" y="97">8</text><text x="338" y="149">7</text><text x="338" y="201">6</text><text x="338" y="253">5</text>
+  </g>
+
+  <!-- connections to the ESP32 -->
+  <g font-size="15" font-weight="bold" fill="#222">
+    <g text-anchor="end">
+      <text x="170" y="92">GPIO26</text><text x="170" y="144" fill="#6b7380">unused</text>
+      <text x="170" y="196">GPIO16</text><text x="170" y="248">GND</text>
+    </g>
+    <text x="390" y="92" fill="#c62828">GPIO13 (TCK)</text><text x="390" y="144">GPIO18</text>
+    <text x="390" y="196">GPIO19</text><text x="390" y="248">GPIO23</text>
+  </g>
+  <g font-size="12" fill="#555">
+    <g text-anchor="end">
+      <text x="170" y="108">Reset (PB5)</text><text x="170" y="160">PB3</text>
+      <text x="170" y="212">Function test (PB4)</text>
+    </g>
+    <text x="390" y="108">Supply (VCC)</text><text x="390" y="160">SCK (PB2)</text>
+    <text x="390" y="212">MISO (PB1)</text><text x="390" y="264">MOSI (PB0)</text>
+  </g>
+  <text x="280" y="312" font-size="13" fill="#555" text-anchor="middle">100 nF at the socket between pin 8 and pin 4. No BMP280 at the socket.</text>
+</svg>
