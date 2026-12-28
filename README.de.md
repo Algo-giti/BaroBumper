@@ -15,7 +15,6 @@ Ein Drucksensor-Bumper für Roboter mit einem Schalteingang nach Masse. Ein BMP2
 ## Stand: Prototyp
 - **Läuft:** Tischversuch mit ESP32 und BMP280.
 - **Noch nicht getestet:** fertiger Schlauch, am Roboter, ATtiny ohne ESP32.
-- **Folgt noch:** Druckdateien für Schlauch und Halter.
 
 > [!CAUTION]
 > Der BaroBumper ist **keine zertifizierte Sicherheitseinrichtung** und ersetzt keine. Stopp-Knopf und andere Schutzeinrichtungen des Roboters müssen unabhängig davon funktionieren.

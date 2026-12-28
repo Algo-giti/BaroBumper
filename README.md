@@ -15,7 +15,6 @@ A pressure-sensor bumper for robots with a switch input to ground. A BMP280 in a
 ## Status: prototype
 - **Works:** bench setup with ESP32 and BMP280.
 - **Not tested yet:** finished hose, on a robot, ATtiny without the ESP32.
-- **Coming later:** 3D print files for hose and holder.
 
 > [!CAUTION]
 > BaroBumper is **not a certified safety device** and does not replace one. The stop button and other protective devices of the robot must work independently of it.

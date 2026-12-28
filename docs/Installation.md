@@ -11,7 +11,7 @@ Applies to any robot with a bumper input for a switch to ground. The example [Ar
 > **These instructions have not been tried out with a finished hose and on a robot yet.**
 
 ## 1. Hose and holder
-- The **hose** is printed in soft **TPU 75A** and is hollow, the **holder** behind it is printed in rigid **PETG**. The shape depends on the robot. Print files will follow.
+- The **hose** is printed in soft **TPU 75A** and is hollow, the **holder** behind it is printed in rigid **PETG**. The shape depends on the robot.
 - The hose goes on the outside of the robot, where it hits obstacles first.
 - Apart from the opening for the sensor it must be airtight all round. Printed walls often are not quite, in that case print more wall lines.
 - The holder gives the hose the firm surface it is squeezed against. But it must not squeeze the hose at rest.

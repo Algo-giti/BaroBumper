@@ -11,7 +11,7 @@ Gilt für jeden Roboter mit einem Bumper-Eingang für einen Schalter nach Masse.
 > **Mit fertigem Schlauch und am Roboter ausprobiert ist diese Anleitung noch nicht.**
 
 ## 1. Schlauch und Halter
-- Der **Schlauch** ist aus weichem **TPU 75A** gedruckt und innen hohl, der **Halter** dahinter aus festem **PETG**. Die Form richtet sich nach dem Roboter. Druckdateien folgen noch.
+- Der **Schlauch** ist aus weichem **TPU 75A** gedruckt und innen hohl, der **Halter** dahinter aus festem **PETG**. Die Form richtet sich nach dem Roboter.
 - Der Schlauch gehört außen an den Roboter, dorthin, wo er zuerst anstößt.
 - Bis auf die Öffnung für den Sensor muss er rundum luftdicht sein. Gedruckte Wände sind das oft nicht ganz, dann mehr Wandlinien drucken.
 - Der Halter gibt dem Schlauch die feste Fläche, gegen die er eingedrückt wird. Er darf ihn aber nicht schon in Ruhe quetschen.
